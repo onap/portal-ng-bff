@@ -3,8 +3,8 @@ plugins {
 }
 
 ext {
-  openapiVersion = '7.25.0'
-  springBootVersion = '4.1.1'
+  openapiVersion = '7.26.0'
+  springBootVersion = '4.2.0'
 }
 tasks.withType(Test).configureEach {
     useJUnitPlatform()

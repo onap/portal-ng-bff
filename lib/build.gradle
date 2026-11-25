@@ -2,7 +2,7 @@ plugins {
     id 'java'
     id 'org.springframework.boot'
     id 'io.spring.dependency-management'
-    id 'com.github.johnrengelman.shadow'
+    id 'com.gradleup.shadow'
     id 'maven-publish'                      // publish lib jar to artifact repository
     id 'com.diffplug.spotless'              // code formatting
     id 'com.github.spotbugs'                // bug linting that can be picked up by IDE
@@ -29,8 +29,6 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-oauth2-resource-server'
     implementation 'tools.jackson.dataformat:jackson-dataformat-xml'
     implementation "org.mapstruct:mapstruct:$mapStructVersion"
-    implementation "org.mapstruct.extensions.spring:mapstruct-spring-annotations:$mapStructExtensionsVersion"
-    implementation "org.mapstruct.extensions.spring:mapstruct-spring-extensions:$mapStructExtensionsVersion"
 
     // Boot 4 moved the tracing auto-configuration out of actuator into this module; without it no
     // Tracer or span exporter bean is created and the dependencies below do nothing.
@@ -61,8 +59,8 @@ jar {
 
 publishing {
     publications {
-        shadow(MavenPublication) { publication ->
-            project.shadow.component(publication)
+        shadow(MavenPublication) {
+            from components.shadow
             groupId = 'org.onap'
             artifactId = 'portal-ng-bff'
 
@@ -115,6 +113,11 @@ publishing {
     }
 }
 
+// The publication's external dependencies are declared in its Maven POM.
+tasks.named('generateMetadataFileForShadowPublication') {
+    enabled = false
+}
+
 shadowJar {
     archiveBaseName.set('bff')
     archiveClassifier.set('') // this affects the jar name (bff-<version> instead of bff-<version>-all)
@@ -144,7 +147,7 @@ tasks.withType(JavaCompile) {
 
 spotbugs {
     ignoreFailures = false
-    reportLevel = "high"
+    reportLevel = com.github.spotbugs.snom.Confidence.valueOf('HIGH')
     excludeFilter = file("$rootProject.projectDir/spotbugs-exclude.xml")
 }
 

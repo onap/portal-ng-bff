@@ -23,6 +23,7 @@ package org.onap.portalng.bff.controller;
 
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
+import java.net.URI;
 import java.util.Comparator;
 import java.util.List;
 import lombok.extern.slf4j.Slf4j;
@@ -116,8 +117,9 @@ public class BffControllerAdvice extends ResponseEntityExceptionHandler {
             .map(
                 error -> new ConstraintViolationApiDto(error.getField(), error.getDefaultMessage()))
             .toList();
-    return handleExceptionInternal(
-        ex, constraintViolationProblem(violations), headers, status, exchange);
+    final ProblemDetail problem = constraintViolationProblem(violations);
+    problem.setInstance(URI.create(exchange.getRequest().getPath().value()));
+    return handleExceptionInternal(ex, problem, headers, status, exchange);
   }
 
   private static ProblemDetail constraintViolationProblem(

@@ -54,14 +54,7 @@ import tools.jackson.databind.ObjectMapper;
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 public abstract class BaseIntegrationTest {
 
-  /**
-   * spring-cloud-contract-wiremock 5.0.3 (the first Boot 4 compatible release) dropped both
-   * {@code @AutoConfigureWireMock} and {@code WireMockConfigurationCustomizer}, so the server is
-   * started here — once per test JVM — and its port published through {@link
-   * #wireMockProperties(DynamicPropertyRegistry)} for the {@code ${wiremock.server.port}}
-   * placeholders in the test {@code application.yml}. {@code globalTemplating(true)} replaces the
-   * removed {@code new ResponseTemplateTransformer(true)}.
-   */
+  /** Starts a shared server for the downstream integration-test stubs. */
   private static final WireMockServer wireMockServer;
 
   static {
