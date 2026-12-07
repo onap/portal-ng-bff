@@ -1,0 +1,7 @@
+distribution_type: container
+container_release_tag: 0.5.3
+project: portal-ng/bff
+ref: c25fe954f5b879d2551007af28d90580f6c05566
+containers:
+    - name: portal-ng/bff
+      version: 0.5.3-20261207T1244
